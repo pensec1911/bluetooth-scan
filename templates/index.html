@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Bluetooth Scan</title>
+</head>
+<body>
+  <button>rescan</button>
+  <h1>{{ devices|length }} Gerät(e) gefunden</h1>
+  <table>
+    <tr><th>Adresse</th><th>Signal</th><th>Name</th></tr>
+    {% for d in devices %}
+    <tr><td>{{ d.address }}</td><td>{{ d.rssi }} dBm</td><td>{{ d.name }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
